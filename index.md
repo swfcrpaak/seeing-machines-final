@@ -63,12 +63,12 @@ These entries support the claim that Level 1 compression preserves colour, textu
 
 - **Successful retrievals**
   - **Query A2:** "bright, colorful illustration of an animal"  
-    <img src="Lv1.2.png" alt="Screenshot" width="800">  
+    <img src="images/Lv1.2.png" alt="Screenshot" width="800">
     Embedding-space reasoning: here the model excels. Imaginary creatures, sea-creature drawings, and fantasy scenes form a coherent "bright illustration" neighbourhood with strong colour, clean outlines, and flat backgrounds.
 
 - **Failure probes and binding tests**
   - **Query A1:** "natural landscape with no live animals"  
-    <img src="Lv1.1.png" alt="Screenshot" width="800">  
+    <img src="images/Lv1.1.png" alt="Screenshot" width="800">
     Embedding-space reasoning: this query is meant to test absences (no live animals) against the broader "landscape" environment. Geese appear as the top image alongside pure landscapes. SigLIP finds a coherent "landscape" cluster—parks, trees, and ponds—but animals and other creatures inside those scenes do not push the images out of that region. Geese and painted animals stay near pure landscapes if the colours and scene layout match. Negation ("no live animals") does not move the text embedding very far from "natural landscape", so the model still returns visually similar scenes even when they contain animals. This entry is a good example of granularity and negation problems: the model can find landscapes, but cannot prune away subjects that visually belong to the same cluster.
 
     **UMAP analysis**  
@@ -81,7 +81,7 @@ These entries support the claim that Level 1 compression preserves colour, textu
 
 - **Mixed retrievals**
   - **Query A8:** "close-up of a live flower outdoors"  
-    <img src="Lv1.8.png" alt="Screenshot" width="800">  
+    <img src="images/Lv1.8.png" alt="Screenshot" width="800">
 
     **UMAP analysis**  
     <img alt="Unknown-31" src="https://github.com/user-attachments/assets/fe7f68bb-3bbf-458f-a232-98a22aeb9fd8" />

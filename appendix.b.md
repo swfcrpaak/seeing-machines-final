@@ -11,7 +11,7 @@ printed into the archivable PDF alongside it.
 ## 1. Chat-with-your-Archive Prototype
 
 Retrieval (caption-mediated) + grounded generation, with retrieved images shown alongside
-the answer. 
+the answer.
 
 ### Example 1
 
@@ -58,7 +58,7 @@ the answer.
 The schema went through two iterations before settling. The first version treated
 "is this alive, dead, or a representation" as a single closed-category field with no
 mechanism to verify the model's own judgment, and had no way to represent purely visual
-properties (color, lighting, texture) at all. The final version adds fields aimed 
+properties (color, lighting, texture) at all. The final version adds fields aimed
 specifically at making the live-vs-representation judgment both more accurate and independently checkable.
 
 | Original field | Final field | What changed and why |

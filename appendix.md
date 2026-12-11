@@ -10,53 +10,53 @@ title: "Appendix"
 This appendix documents all ten Level 1 queries used in the retrieval atlas. Each entry shows the query, settings, and a brief explanation grounded in embedding-space reasoning.
 
 ### Figure A1. Query: "natural landscape with no live animals"
-![Lv1.1 screenshot](Lv1.1.png)
+![Lv1.1 screenshot](images/Lv1.1.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** SigLIP builds a “landscape” cluster composed of parks, ponds, and forests. Animals and creatures inside those scenes do not push images out of this region, so “no live animals” behaves more like a general “landscape” query than a true absence test.
 
 ### Figure A2. Query: "bright, colorful illustration of an animal"
-![Lv1.2 screenshot](Lv1.2.png)
+![Lv1.2 screenshot](images/Lv1.2.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** Here the model excels. Medieval creatures, fish plates, cephalopod drawings, and fantasy scenes form a coherent “bright illustration” neighbourhood with strong colour, clean outlines, and flat backgrounds.
 
 ### Figure A3. Query: "a live animal photographed outdoors, not a drawing"
-![Lv1.3 screenshot](Lv1.3.png)
+![Lv1.3 screenshot](images/Lv1.3.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** Even with “not a drawing” in the text, one illustration appears and indoor or screen images still sneak in. The embedding seems dominated by “animal + natural-ish background” and only weakly respects modality and negation.
 
 ### Figure A4. Query: "a close-up photo of a live insect on a plant"
-![Lv1.4 screenshot](Lv1.4.png)
+![Lv1.4 screenshot](images/Lv1.4.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** The neighbourhood is “insect + plant + close framing”, not “live on plant”. Pinned specimens, cartoon insects, decorative screens, and vintage plates all rank high because they share silhouettes and leaf textures.
 
 ### Figure A5. Query: "a live animal in its natural habitat"
-![Lv1.5 screenshot](Lv1.5.png)
+![Lv1.5 screenshot](images/Lv1.5.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** The embedding creates one large “animal + environment” cluster. Aquariums, zoo enclosures, biodome scenes, and outdoor habitats all look similar in this space, so “natural habitat” does not separate wild from designed exhibits.
 
 ### Figure A6. Query: "a taxidermy animal on display in a museum"
-![Lv1.6 screenshot](Lv1.6.png)
+![Lv1.6 screenshot](images/Lv1.6.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** The model clusters “animal + display context”: pinned insects, butterflies in cases, plush toys, and even a sleeping cat on a shelf. It recognises “specimen on display” but does not separate dead specimens from toys or live animals.
 
 ### Figure A7. Query: "a detailed drawing or painting of a plant"
-![Lv1.7 screenshot](Lv1.7.png)
+![Lv1.7 screenshot](images/Lv1.7.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** SigLIP strongly detects “this is art” (brushstrokes, paper texture), but relaxes the “plant” part, pulling in cephalopods and hybrid creatures. Art style is encoded more strongly than the specific plant category.
 
 ### Figure A8. Query: "close-up of a live flower outdoors"
-![Lv1.8 screenshot](Lv1.8.png)
+![Lv1.8 screenshot](images/Lv1.8.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** SigLIP focuses on “large pink flower + green background + outdoor lighting”, so printed flowers on buses and vending machines cluster with real flowers. Medium (print versus live plant) is weaker than colour and composition.
 
 ### Figure A9. Query: "a detailed drawing or engraving of a fish"
-![Lv1.9 screenshot](Lv1.9.1.png)
-![Lv1.9 screenshot](Lv1.9.2.png)
+![Lv1.9 screenshot](images/Lv1.9.1.png)
+![Lv1.9 screenshot](images/Lv1.9.2.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** Goldfish and cephalopod plates cluster together as “scientific illustration”, but fish-like colours and shapes in photos can drift into the same neighbourhood, showing how composition and outline sometimes outweigh medium.
 
 ### Figure A10. Query pair: "a red flower on a green background" vs. "a green flower on a red background"
-![Lv1.10 screenshot](Lv1.10.png)
+![Lv1.10 screenshot](images/Lv1.10.png)
 - `top_k`: 8 · `min_similarity`: -0.05
 - **Why:** Both queries return very similar sets, suggesting that SigLIP treats “red + green + flower” as a bag of features. It does not consistently bind the colour to the correct object, which matches known compositional weaknesses of CLIP-style encoders.
 
